@@ -8,111 +8,144 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Palette presa dal save the date ---------- */
   :root{
-    --cream:#f8f1e4;
-    --paper:#fcf8f0;
-    --stone:#eadfca;
-    --terracotta:#b4532f;
-    --terracotta-dark:#8f3f22;
-    --olive:#5b6a4a;
+    --bg:#faf6ef;
+    --bg-green:#eef0e6;
+    --paper:#fdfbf6;
+    --line:#e4dccb;
+    --terracotta:#a4492a;
+    --olive:#3f4a33;
+    --olive-dark:#2f3826;
     --sage:#8d9c72;
-    --pink:#d9467a;
-    --ink:#4a4a3c;
-    --line:#d9cbb0;
-    --serif:"Cormorant Garamond", Garamond, "Times New Roman", Georgia, serif;
-    --script:"Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
+    --ink:#2c2b25;
+    --muted:#77756a;
+    --serif:"EB Garamond", Garamond, "Times New Roman", Georgia, serif;
+    --script:"Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:var(--serif);color:var(--ink);font-size:19px;line-height:1.55;
-    background:var(--cream);
-    background-image:radial-gradient(circle at 20% 10%, #fffaf0 0, transparent 40%),
-                     radial-gradient(circle at 85% 70%, #f3e7d2 0, transparent 45%);
-  }
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:var(--serif);color:var(--ink);font-size:19px;line-height:1.6;background:var(--bg)}
   a{color:var(--terracotta)}
   [hidden]{display:none !important}
 
-  /* ---------- Hero ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
-        text-align:center;padding:90px 24px;overflow:hidden}
-  .deco{position:absolute;pointer-events:none}
-  .deco-tl{top:-10px;left:-20px;width:min(46vw,380px)}
-  .deco-tr{top:-10px;right:-30px;width:min(40vw,320px);transform:scaleX(-1)}
-  .deco-bl{bottom:-20px;left:-30px;width:min(38vw,300px);transform:rotate(180deg) scaleX(-1)}
-  .deco-br{bottom:-20px;right:-20px;width:min(44vw,360px);transform:rotate(180deg)}
-  .hero-inner{position:relative;z-index:1;max-width:780px}
-  .eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--terracotta);font-size:clamp(15px,3.6vw,22px);margin:0 0 6px}
-  .names{font-family:var(--script);font-weight:400;color:var(--terracotta);font-size:clamp(54px,13vw,104px);line-height:1.1;margin:0}
-  .date{color:var(--olive);font-size:clamp(28px,6vw,40px);margin:18px 0 0;font-weight:500}
-  .time{color:var(--olive);font-style:italic;font-size:clamp(20px,4.5vw,26px);margin:0}
-  .venue{color:var(--terracotta);font-size:clamp(26px,5.5vw,34px);margin:22px 0 0;font-weight:500}
-  .city{color:var(--olive);font-size:clamp(18px,4vw,22px);margin:0}
-  .sprig{width:90px;margin:18px auto 0;display:block}
-  .countdown{font-style:italic;color:var(--terracotta);font-size:17px;margin-top:10px}
-  .cta{display:inline-block;margin-top:26px;padding:12px 34px;border:1px solid var(--terracotta);color:var(--terracotta);
-       text-decoration:none;letter-spacing:clamp(.08em,1vw,.2em);white-space:nowrap;text-transform:uppercase;font-size:15px;border-radius:2px;transition:.2s}
-  .cta:hover{background:var(--terracotta);color:var(--paper)}
+  /* ---------- Navigazione ---------- */
+  .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;
+       padding:14px clamp(16px,5vw,72px);background:rgba(250,247,236,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav .logo{font-family:var(--script);color:var(--terracotta);font-size:32px;text-decoration:none;line-height:1}
+  .nav ul{display:flex;gap:clamp(10px,2vw,18px);list-style:none;margin:0;padding:0}
+  .nav ul a{color:var(--olive);text-decoration:none;font-size:clamp(13px,3.2vw,15px);letter-spacing:.06em}
+  .nav ul a:hover{color:var(--terracotta)}
 
-  /* ---------- Sezioni ---------- */
-  section.block{max-width:680px;margin:0 auto;padding:56px 22px}
-  h2{font-family:var(--script);font-weight:400;color:var(--terracotta);font-size:clamp(42px,9vw,58px);text-align:center;margin:0 0 6px;line-height:1.1}
-  .lead{text-align:center;font-style:italic;color:var(--olive);margin:0 auto 28px;max-width:520px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:28px 24px;box-shadow:0 1px 0 #fff inset, 0 8px 30px -18px rgba(90,70,40,.35)}
-  .info-grid{display:grid;gap:18px;grid-template-columns:1fr}
-  @media(min-width:620px){.info-grid{grid-template-columns:1fr 1fr}}
-  .info-item h3{margin:0;color:var(--terracotta);font-weight:500;font-size:22px}
-  .info-item p{margin:4px 0 0}
-  .divider{display:block;width:120px;margin:0 auto;opacity:.9}
-  .notes-list{margin:0;padding-left:20px;display:grid;gap:10px}
-  .notes-list li::marker{color:var(--terracotta)}
+  /* ---------- Elementi comuni ---------- */
+  section{padding:64px 22px}
+  section.green{background:var(--bg-green)}
+  .wrap{max-width:1020px;margin:0 auto;text-align:center}
+  .narrow{max-width:680px;margin:0 auto}
+  .eyebrow{color:var(--terracotta);letter-spacing:.32em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+  h2{color:var(--olive);font-weight:500;font-size:clamp(28px,5vw,34px);line-height:1.2;margin:0 0 22px}
+  .intro{max-width:780px;margin:0 auto 22px}
+  .btn{display:inline-block;font:inherit;font-size:15px;color:var(--olive);background:transparent;border:1px solid var(--olive);
+       padding:11px 24px;border-radius:2px;text-decoration:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--olive);color:var(--paper)}
+  .btn.solid{background:var(--olive);color:var(--paper)}
+  .btn.solid:hover{background:var(--olive-dark)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:26px 24px;text-align:left}
+  .card .eyebrow{font-size:12px}
+  .card h3{color:var(--terracotta);font-weight:500;font-size:26px;margin:6px 0 14px;line-height:1.2}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:40px 18px 64px}
+  .deco{position:absolute;pointer-events:none;opacity:.9}
+  .deco-tl{top:-10px;left:-24px;width:min(34vw,300px)}
+  .deco-tr{top:0;right:-30px;width:min(30vw,260px);transform:scaleX(-1)}
+  .deco-bl{bottom:-10px;left:-30px;width:min(28vw,240px);transform:rotate(180deg) scaleX(-1)}
+  .deco-br{bottom:-10px;right:-24px;width:min(34vw,300px);transform:rotate(180deg)}
+  .hero-card{position:relative;z-index:1;max-width:600px;margin:0 auto;text-align:center;background:rgba(250,247,236,.9);
+             border:1px solid var(--line);border-radius:64px 64px 6px 6px;padding:34px 22px 40px;box-shadow:0 20px 60px -40px rgba(80,60,30,.35)}
+  .names{font-family:var(--script);font-weight:400;color:var(--terracotta);font-size:clamp(50px,11vw,76px);line-height:1.25;margin:4px 0 18px}
+  .hero-card .date{font-size:clamp(23px,4.6vw,27px);color:var(--olive);margin:0}
+  .hero-card .time,.hero-card .place{font-size:clamp(20px,4vw,23px);color:var(--olive);margin:6px 0 0}
+  .story{margin:22px auto 0;max-width:520px;font-size:18px}
+  .countdown{display:flex;justify-content:center;gap:30px;margin:26px 0 28px}
+  .countdown b{display:block;font-weight:500;font-size:30px;color:var(--olive);line-height:1.2}
+  .countdown span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- Invito ---------- */
+  .two{display:grid;gap:18px;grid-template-columns:1fr;margin-top:24px}
+  @media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+  .two .card p{margin:0 0 18px}
+  .two .card p.cal-label{margin:0 0 10px;color:var(--olive);font-weight:500}
+  .cal-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cal-btns .btn{min-width:120px;text-align:center}
+  blockquote{max-width:760px;margin:56px auto 0;font-style:italic;color:var(--olive);font-size:clamp(22px,4vw,28px);line-height:1.5}
+  .quote-author{letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin-top:16px}
+
+  /* ---------- Viaggio ---------- */
+  .bank{max-width:650px;margin:26px auto 0;background:#f6f7f2;border:1px solid var(--line);padding:30px 20px;text-align:center}
+  .bank .label{letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;font-size:15px}
+  .bank .iban{font-weight:600;color:var(--olive);font-size:clamp(16px,4vw,19px);letter-spacing:.06em;margin:12px 0;word-break:break-all}
+  .bank .meta{color:var(--muted);font-size:16px;margin:2px 0}
+  .bank .btn{margin-top:16px;font-size:14px;padding:8px 18px}
+
+  /* ---------- Corner ---------- */
+  .corner-box{max-width:850px;margin:10px auto 0;border:1px solid var(--line);background:var(--paper);padding:20px}
+  .corner-grid{display:grid;gap:15px;grid-template-columns:1fr}
+  @media(min-width:640px){.corner-grid{grid-template-columns:repeat(2,1fr)}}
+  .corner-grid .card{padding:22px 18px}
+  .corner-grid .card h3{font-size:23px;margin-top:0}
+  .corner-grid .card p{margin:0;font-size:17px}
 
   /* ---------- Form ---------- */
-  form{display:grid;gap:26px}
-  fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
-  legend,.label{font-weight:600;color:var(--olive);font-size:20px;margin-bottom:6px;padding:0}
-  .hint{font-size:16px;font-style:italic;color:#7b7a68;margin:-4px 0 4px}
-  .note{background:#f4ead8;border-left:3px solid var(--sage);padding:10px 14px;font-size:17px;font-style:italic;border-radius:2px}
-  .group{display:grid;gap:26px;padding-left:16px;border-left:1px dashed var(--line)}
-  input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{
-    width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fffdf8;border:1px solid var(--line);
-    border-radius:3px;padding:10px 12px}
+  .form-wrap{max-width:650px;margin:0 auto;text-align:left}
+  form{display:grid;gap:18px}
+  .form-card{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:24px 22px;display:grid;gap:22px}
+  .form-card > h3{color:var(--terracotta);font-weight:500;font-size:26px;margin:0}
+  fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+  legend,.label{font-weight:500;color:var(--olive);font-size:19px;margin-bottom:4px;padding:0}
+  .hint{font-size:16px;color:var(--muted);margin:-2px 0 4px}
+  .hint b{color:var(--ink);font-weight:600}
+  .note{background:#efe8d8;padding:14px 16px;font-size:16px;color:#5e5a4c;border-radius:2px}
+  .sub{display:grid;gap:22px;padding-left:14px;border-left:2px solid var(--line)}
+  input[type=text],input[type=number],select,textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fffdf8;
+    border:1px solid var(--line);border-radius:2px;padding:10px 12px}
   textarea{min-height:90px;resize:vertical}
-  input:focus,select:focus,textarea:focus{outline:2px solid rgba(180,83,47,.35);border-color:var(--terracotta)}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(63,74,51,.25);border-color:var(--olive)}
   .options{display:grid;gap:8px}
-  .opt{display:flex;gap:12px;align-items:flex-start;background:#fffdf8;border:1px solid var(--line);border-radius:3px;
-       padding:11px 14px;cursor:pointer;transition:.15s;line-height:1.35}
+  .opt{display:flex;gap:12px;align-items:flex-start;background:#fffdf8;border:1px solid var(--line);border-radius:2px;
+       padding:10px 14px;cursor:pointer;line-height:1.35;transition:.15s}
   .opt:hover{border-color:var(--sage)}
-  .opt input{accent-color:var(--terracotta);margin-top:4px;width:18px;height:18px;flex:none}
-  .opt:has(input:checked){border-color:var(--terracotta);background:#fbefe6}
-  #children-rows{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-  .child-row label{display:block;font-size:15px;color:#7b7a68}
-  .submit{font:inherit;font-size:16px;letter-spacing:.22em;text-transform:uppercase;background:var(--terracotta);color:var(--paper);
-          border:0;padding:15px 20px;border-radius:2px;cursor:pointer;transition:.2s}
-  .submit:hover{background:var(--terracotta-dark)}
+  .opt input{accent-color:var(--olive);margin-top:4px;width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--olive);background:#f1f2e8}
+  .opt small{display:block;color:var(--muted);font-size:15px}
+  #children-rows{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  .child-row label{display:block;font-size:15px;color:var(--muted)}
+  .submit{width:100%;font-size:17px;padding:14px}
   .submit:disabled{opacity:.6;cursor:wait}
-  .error{color:#a3271b;font-style:italic;font-size:17px;text-align:center;margin:0}
-  .thanks{text-align:center;padding:20px 0}
-  .thanks h3{font-family:var(--script);font-weight:400;color:var(--terracotta);font-size:48px;margin:0}
+  .error{color:#a3271b;font-style:italic;text-align:center;margin:0}
+  .thanks{text-align:center;padding:30px 20px}
+  .thanks .names{font-size:56px;margin:0}
+  .demo{background:#f6e3c8;border:1px dashed #c99a5b;color:#6b4a1d;padding:10px 14px;font-size:15px;border-radius:2px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-  /* ---------- Regalo ---------- */
-  .iban{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(15px,4vw,19px);letter-spacing:.06em;
-        background:#fffdf8;border:1px dashed var(--line);padding:14px;text-align:center;border-radius:3px;word-break:break-all;margin:14px 0 10px}
-  .copy{display:block;margin:0 auto;font:inherit;font-size:15px;letter-spacing:.16em;text-transform:uppercase;background:transparent;
-        border:1px solid var(--terracotta);color:var(--terracotta);padding:9px 22px;border-radius:2px;cursor:pointer}
-  .copy:hover{background:var(--terracotta);color:var(--paper)}
+  /* ---------- Info utili ---------- */
+  details{border-bottom:1px solid var(--line);padding:20px 0;text-align:left}
+  summary{cursor:pointer;color:var(--olive);font-size:19px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";display:inline-block;width:18px;transition:transform .2s}
+  details[open] summary::before{transform:rotate(90deg)}
+  details p{margin:12px 0 0 18px;max-width:880px}
 
-  footer{text-align:center;padding:30px 20px 60px;color:var(--olive);font-style:italic}
-  footer .names{font-size:40px}
+  footer{text-align:center;padding:40px 20px 50px;border-top:1px solid var(--line)}
+  footer .names{font-size:46px;margin:0}
+  footer .leo{font-style:italic;color:var(--terracotta);font-size:24px;margin:8px 0 24px}
+  footer .small{color:var(--muted);font-size:15px;margin:0}
 </style>
 </head>
 <body>
 
-<!-- ============ SVG riutilizzabili (ulivo + bouganville) ============ -->
+<!-- ============ SVG decorativi (bouganville + ulivo) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
@@ -123,28 +156,19 @@
     <g id="olive-branch">
       <path d="M10 20 C 90 60, 170 110, 300 200" fill="none" stroke="#7d6b4f" stroke-width="2.2" stroke-linecap="round"/>
       <g fill="#8d9c72" opacity=".9">
-        <use href="#leaf" transform="translate(40 35) rotate(-20)"/>
-        <use href="#leaf" transform="translate(52 40) rotate(60)"/>
-        <use href="#leaf" transform="translate(90 62) rotate(-30)"/>
-        <use href="#leaf" transform="translate(100 68) rotate(70)"/>
-        <use href="#leaf" transform="translate(140 92) rotate(-25)"/>
-        <use href="#leaf" transform="translate(150 98) rotate(65)"/>
-        <use href="#leaf" transform="translate(195 128) rotate(-35)"/>
-        <use href="#leaf" transform="translate(205 134) rotate(60)"/>
-        <use href="#leaf" transform="translate(250 166) rotate(-30)"/>
-        <use href="#leaf" transform="translate(258 172) rotate(70)"/>
+        <use href="#leaf" transform="translate(40 35) rotate(-20)"/><use href="#leaf" transform="translate(52 40) rotate(60)"/>
+        <use href="#leaf" transform="translate(90 62) rotate(-30)"/><use href="#leaf" transform="translate(100 68) rotate(70)"/>
+        <use href="#leaf" transform="translate(140 92) rotate(-25)"/><use href="#leaf" transform="translate(150 98) rotate(65)"/>
+        <use href="#leaf" transform="translate(195 128) rotate(-35)"/><use href="#leaf" transform="translate(205 134) rotate(60)"/>
+        <use href="#leaf" transform="translate(250 166) rotate(-30)"/><use href="#leaf" transform="translate(258 172) rotate(70)"/>
       </g>
       <g fill="#a9b48a" opacity=".85">
-        <use href="#leaf" transform="translate(70 50) rotate(15) scale(.85)"/>
-        <use href="#leaf" transform="translate(120 80) rotate(25) scale(.85)"/>
-        <use href="#leaf" transform="translate(172 112) rotate(20) scale(.85)"/>
-        <use href="#leaf" transform="translate(228 150) rotate(25) scale(.85)"/>
+        <use href="#leaf" transform="translate(70 50) rotate(15) scale(.85)"/><use href="#leaf" transform="translate(120 80) rotate(25) scale(.85)"/>
+        <use href="#leaf" transform="translate(172 112) rotate(20) scale(.85)"/><use href="#leaf" transform="translate(228 150) rotate(25) scale(.85)"/>
         <use href="#leaf" transform="translate(290 196) rotate(35) scale(.9)"/>
       </g>
       <g fill="#9aa25f" stroke="#6f7742" stroke-width=".8">
-        <ellipse cx="112" cy="96" rx="7.5" ry="9.5"/>
-        <ellipse cx="124" cy="101" rx="7" ry="9"/>
-        <ellipse cx="218" cy="160" rx="7.5" ry="9.5"/>
+        <ellipse cx="112" cy="96" rx="7.5" ry="9.5"/><ellipse cx="124" cy="101" rx="7" ry="9"/><ellipse cx="218" cy="160" rx="7.5" ry="9.5"/>
       </g>
     </g>
     <g id="flower">
@@ -157,10 +181,8 @@
       <path d="M0 0 C 60 30, 120 30, 200 90 C 240 120, 260 170, 270 230" fill="none" stroke="#7d6b4f" stroke-width="2.5"/>
       <path d="M80 28 C 90 60, 110 80, 150 95" fill="none" stroke="#7d6b4f" stroke-width="1.6"/>
       <g fill="#8d9c72" opacity=".8">
-        <use href="#leaf" transform="translate(30 12) rotate(30) scale(.7)"/>
-        <use href="#leaf" transform="translate(160 62) rotate(60) scale(.7)"/>
-        <use href="#leaf" transform="translate(230 140) rotate(100) scale(.7)"/>
-        <use href="#leaf" transform="translate(110 75) rotate(10) scale(.6)"/>
+        <use href="#leaf" transform="translate(30 12) rotate(30) scale(.7)"/><use href="#leaf" transform="translate(160 62) rotate(60) scale(.7)"/>
+        <use href="#leaf" transform="translate(230 140) rotate(100) scale(.7)"/><use href="#leaf" transform="translate(110 75) rotate(10) scale(.6)"/>
       </g>
       <g fill="#d9467a" opacity=".92">
         <use href="#flower" transform="translate(20 8)"/><use href="#flower" transform="translate(42 22) rotate(30) scale(1.1)"/>
@@ -179,245 +201,322 @@
         <use href="#flower" transform="translate(112 50) rotate(80) scale(.8)"/><use href="#flower" transform="translate(70 50) rotate(30) scale(.85)"/>
       </g>
     </g>
-    <g id="sprig">
-      <path d="M5 20 C 40 18, 80 14, 115 6" fill="none" stroke="#7d6b4f" stroke-width="1.4"/>
-      <g fill="#8d9c72">
-        <use href="#leaf" transform="translate(25 19) rotate(-40) scale(.5)"/><use href="#leaf" transform="translate(30 19) rotate(30) scale(.5)"/>
-        <use href="#leaf" transform="translate(55 16) rotate(-45) scale(.5)"/><use href="#leaf" transform="translate(60 16) rotate(25) scale(.5)"/>
-        <use href="#leaf" transform="translate(85 12) rotate(-50) scale(.5)"/><use href="#leaf" transform="translate(90 11) rotate(20) scale(.5)"/>
-      </g>
-    </g>
   </defs>
 </svg>
 
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <a class="logo" href="#top">A &amp; M</a>
+  <ul>
+    <li><a href="#dove">Dove</a></li>
+    <li><a href="#viaggio">Viaggio</a></li>
+    <li><a href="#corner">Corner</a></li>
+    <li><a href="#conferma">Conferma</a></li>
+  </ul>
+</nav>
+
 <!-- ============ HERO ============ -->
-<header class="hero">
+<header class="hero" id="top">
   <svg class="deco deco-tl" viewBox="0 0 290 250" filter="url(#wc)" aria-hidden="true"><use href="#bouganville"/></svg>
   <svg class="deco deco-tr" viewBox="0 0 320 230" filter="url(#wc)" aria-hidden="true"><use href="#olive-branch"/></svg>
   <svg class="deco deco-bl" viewBox="0 0 320 230" filter="url(#wc)" aria-hidden="true"><use href="#olive-branch"/></svg>
   <svg class="deco deco-br" viewBox="0 0 290 250" filter="url(#wc)" aria-hidden="true"><use href="#bouganville"/></svg>
 
-  <div class="hero-inner">
-    <p class="eyebrow">Ci sposiamo</p>
+  <div class="hero-card">
+    <p class="eyebrow">Il nostro matrimonio</p>
     <h1 class="names">Alessia &amp; Mattia</h1>
     <p class="date">23 ottobre 2027</p>
     <p class="time">alle ore 16.45</p>
-    <p class="venue">Villa Zaira</p>
-    <p class="city">Maglie (LE)</p>
-    <svg class="sprig" viewBox="0 0 120 26" aria-hidden="true"><use href="#sprig"/></svg>
-    <p class="countdown" id="countdown"></p>
-    <a class="cta" href="#rsvp">Conferma la tua presenza</a>
+    <p class="place">Villa Zaira · Maglie (LE)</p>
+    <p class="story">Una milanese e un pugliese.<br>
+      Su tante cose abbiamo dovuto cercare un punto di incontro.<br>
+      Su chi invitare alla nostra festa, invece, non abbiamo avuto nessun dubbio.</p>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">–</b><span>Giorni</span></div>
+      <div><b id="cd-h">–</b><span>Ore</span></div>
+      <div><b id="cd-m">–</b><span>Minuti</span></div>
+    </div>
+    <a class="btn solid" href="#conferma">Conferma la tua presenza</a>
   </div>
 </header>
 
-<!-- ============ INFO ============ -->
-<section class="block" id="info">
-  <h2>Il grande giorno</h2>
-  <p class="lead">Saremo felici di festeggiare insieme a voi, nel cuore del Salento.</p>
-  <div class="card info-grid">
-    <div class="info-item">
-      <h3>Quando</h3>
-      <p>Sabato 23 ottobre 2027<br>alle ore 16.45</p>
+<!-- ============ DOVE / INVITO ============ -->
+<section id="dove">
+  <div class="wrap">
+    <p class="eyebrow">Il nostro invito</p>
+    <h2>CI SPOSIAMO!</h2>
+    <p class="intro">Vi aspettiamo sabato 23 ottobre 2027 alle ore 16.45.<br>Una giornata per stare insieme, brindare e fare festa.</p>
+    <div class="two">
+      <div class="card">
+        <p class="eyebrow">Il luogo</p>
+        <h3>Villa Zaira</h3>
+        <p>Via Carducci 90<br>Maglie (LE)</p>
+        <a class="btn" id="maps-link" target="_blank" rel="noopener">Apri le indicazioni ↗</a>
+      </div>
+      <div class="card">
+        <p class="eyebrow">La data</p>
+        <h3>Sabato 23 ottobre 2027</h3>
+        <p>Appuntamento alle ore 16.45.</p>
+        <p class="cal-label">Aggiungi al calendario</p>
+        <div class="cal-btns">
+          <a class="btn" id="gcal-link" target="_blank" rel="noopener">Android</a>
+          <button class="btn" type="button" id="add-cal">iOS</button>
+        </div>
+      </div>
     </div>
-    <div class="info-item">
-      <h3>Dove</h3>
-      <p>Cerimonia e ricevimento<br>Villa Zaira<br>Maglie (LE)<br>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Zaira+Maglie+LE" target="_blank" rel="noopener">Apri in Google Maps</a></p>
+    <blockquote>«Il matrimonio è un'alleanza fra due persone, una delle quali non ricorda mai i compleanni e l'altra non li dimentica mai.»
+      <div class="quote-author">Ogden Nash</div>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ VIAGGIO / REGALO ============ -->
+<section class="green" id="viaggio">
+  <div class="wrap">
+    <p class="eyebrow">Il nostro viaggio</p>
+    <h2>Verso il Sol Levante</h2>
+    <p class="intro">Il regalo più bello è semplicemente avervi con noi. Sappiamo di aver scelto una location scomoda praticamente per chiunque ed esserci significa già farci il regalo più grande.</p>
+    <p class="intro">Se però avete comunque piacere di lasciarci un pensiero e contribuire a realizzare il più grande desiderio di Mattia, di seguito trovate le coordinate bancarie per aiutarci a organizzare il nostro viaggio in Giappone:</p>
+    <div class="bank">
+      <div class="label">Coordinate bancarie · Viaggio in Giappone</div>
+      <div class="iban" id="iban"></div>
+      <p class="meta">Intestato a: <b id="iban-holder"></b></p>
+      <p class="meta">Causale: <i id="iban-causale"></i></p>
+      <button class="btn" type="button" id="copy-iban">Copia IBAN</button>
     </div>
   </div>
 </section>
 
-<!-- ============ NOTE (compare solo se CONFIG.NOTES non è vuoto) ============ -->
-<section class="block" id="note" hidden>
-  <h2>Note</h2>
-  <div class="card"><ul class="notes-list" id="notes-list"></ul></div>
+<!-- ============ CORNER ============ -->
+<section id="corner">
+  <div class="wrap">
+    <p class="eyebrow">Il regalo agli invitati</p>
+    <h2>Un corner di specialità: votate il vostro preferito!</h2>
+    <p class="intro">Oltre al menu completo del banchetto, abbiamo il piacere di regalarvi un <b>corner gastronomico extra</b> dedicato a una specialità tipica.
+      Dato che sarà un momento di pura golosità per tutti, vogliamo che siate proprio voi a decidere quale allestire!</p>
+    <p class="intro">Ecco le proposte tra cui scegliere (potrete esprimere il vostro voto nel modulo di conferma in fondo alla pagina):</p>
+    <div class="corner-box"><div class="corner-grid" id="corner-cards"></div></div>
+  </div>
 </section>
 
-<svg class="divider" viewBox="0 0 120 26" aria-hidden="true"><use href="#sprig"/></svg>
+<!-- ============ CONFERMA ============ -->
+<section class="green" id="conferma">
+  <div class="wrap">
+    <p class="eyebrow">Un posto per voi</p>
+    <h2>Festeggerete con noi?</h2>
+    <p class="intro">Diteci chi ci sarà e segnalate eventuali esigenze alimentari.<br>Non vediamo l'ora di condividere questa giornata con voi.</p>
+    <p class="intro" id="deadline-text" hidden></p>
+  </div>
 
-<!-- ============ RSVP ============ -->
-<section class="block" id="rsvp">
-  <h2>Conferma la tua presenza</h2>
-  <p class="lead" id="deadline-text">Ci aiuterai molto a organizzare al meglio ogni dettaglio.</p>
-
-  <div class="card">
+  <div class="form-wrap">
     <form id="rsvp-form" novalidate>
-      <div class="note">Se siete in coppia e avete ricevuto entrambi l'invito, vi chiediamo gentilmente di compilare il modulo <strong>una sola volta</strong>.</div>
+      <div class="demo" id="demo-banner" hidden>Modalità prova: <code>SCRIPT_URL</code> non è configurato, le risposte non vengono salvate.</div>
 
-      <fieldset>
-        <label class="label" for="nome">Nome e cognome</label>
-        <input type="text" id="nome" name="nome" autocomplete="name" required>
-      </fieldset>
-
-      <fieldset>
-        <legend>Sarai dei nostri?</legend>
-        <div class="options">
-          <label class="opt"><input type="radio" name="partecipa" value="si" required> Sì, con immensa gioia!</label>
-          <label class="opt"><input type="radio" name="partecipa" value="no"> Purtroppo non potrò esserci</label>
-        </div>
-      </fieldset>
-
-      <!-- ===== Non partecipa ===== -->
-      <div data-show="partecipa=no" hidden>
+      <!-- ===== Chi sei ===== -->
+      <div class="form-card">
+        <div class="note">Se siete in coppia e avete ricevuto entrambi l'invito, vi chiediamo gentilmente di compilare il modulo <b>una sola volta</b>, indicando anche il vostro accompagnatore. Così i numeri saranno precisi.</div>
         <fieldset>
+          <label class="label" for="nome">Nome e cognome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Il tuo nome" required>
+        </fieldset>
+        <fieldset>
+          <legend>Ci sarai?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="partecipa" value="si" required> Sì, con immensa gioia!</label>
+            <label class="opt"><input type="radio" name="partecipa" value="no"> Purtroppo non potrò esserci</label>
+          </div>
+        </fieldset>
+        <fieldset data-show="partecipa=no" hidden>
           <label class="label" for="messaggio_no">Vuoi lasciarci un pensiero?</label>
           <textarea id="messaggio_no" name="messaggio"></textarea>
         </fieldset>
       </div>
 
-      <!-- ===== Partecipa ===== -->
-      <div class="group" data-show="partecipa=si" hidden>
+      <div data-show="partecipa=si" hidden style="display:grid;gap:18px">
 
-        <fieldset>
-          <legend>Da dove ci raggiungerai?</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="provenienza" value="puglia" required> Dalla Puglia</label>
-            <label class="opt"><input type="radio" name="provenienza" value="fuori"> Da fuori regione</label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Con chi verrai?</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="composizione" value="solo" required> Da solo/a</label>
-            <label class="opt"><input type="radio" name="composizione" value="partner"> Con il/la partner</label>
-            <label class="opt"><input type="radio" name="composizione" value="partner_figli"> Con il/la partner e i figli</label>
-            <label class="opt"><input type="radio" name="composizione" value="figli"> Con i figli</label>
-          </div>
-        </fieldset>
-
-        <fieldset data-show="composizione=partner|partner_figli" hidden>
-          <label class="label" for="partner">Nome e cognome del/la partner</label>
-          <input type="text" id="partner" name="partner" required>
-        </fieldset>
-
-        <div class="group" data-show="composizione=partner_figli|figli" hidden>
+        <!-- ===== Chi ci sarà ===== -->
+        <div class="form-card">
+          <h3>Chi ci sarà?</h3>
           <fieldset>
-            <label class="label" for="num_figli">Quanti bambini/ragazzi?</label>
-            <select id="num_figli" name="num_figli" required>
+            <legend>Con chi verrai?</legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="composizione" value="solo" required> Da solo/a</label>
+              <label class="opt"><input type="radio" name="composizione" value="partner"> Con il/la partner</label>
+              <label class="opt"><input type="radio" name="composizione" value="partner_figli"> Con il/la partner e i figli</label>
+              <label class="opt"><input type="radio" name="composizione" value="figli"> Con i figli</label>
+            </div>
+          </fieldset>
+          <fieldset data-show="composizione=partner|partner_figli" hidden>
+            <label class="label" for="partner">Nome e cognome del/la partner</label>
+            <input type="text" id="partner" name="partner" required>
+          </fieldset>
+          <div class="sub" data-show="composizione=partner_figli|figli" hidden>
+            <fieldset>
+              <label class="label" for="num_figli">Quanti bambini/ragazzi?</label>
+              <select id="num_figli" name="num_figli" required>
+                <option value="">Seleziona</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </fieldset>
+            <fieldset id="children" hidden>
+              <legend>Età dei bambini</legend>
+              <p class="hint">L'età che avranno il giorno del matrimonio.</p>
+              <div id="children-rows" class="options"></div>
+            </fieldset>
+            <fieldset data-show="babysitter-eligible" hidden>
+              <legend>Desiderate il servizio di babysitting?</legend>
+              <p class="hint">Durante il ricevimento sarà disponibile un servizio di babysitting per i bambini dai 3 anni in su.</p>
+              <div class="options">
+                <label class="opt"><input type="radio" name="babysitter" value="si" required> Sì, grazie</label>
+                <label class="opt"><input type="radio" name="babysitter" value="no"> No, grazie</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- ===== Come ci raggiungerete ===== -->
+        <div class="form-card">
+          <h3>Come ci raggiungerete?</h3>
+          <fieldset>
+            <legend>Da dove partirete?</legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="provenienza" value="puglia" required> Dalla Puglia</label>
+              <label class="opt"><input type="radio" name="provenienza" value="fuori"> Da un'altra regione</label>
+            </div>
+          </fieldset>
+
+          <fieldset data-show="provenienza=puglia" hidden>
+            <legend>Desiderate usufruire del transfer?</legend>
+            <p class="hint"><b>Per chi parte dalla Puglia:</b> per organizzare al meglio il servizio, vi chiediamo di indicarci se sarete automuniti oppure se desiderate usufruire di un eventuale transfer, con partenza da Oria e ritorno a Oria.</p>
+            <div class="options">
+              <label class="opt"><input type="radio" name="transfer" value="si" required> Sì, usufruiremo del transfer da Oria</label>
+              <label class="opt"><input type="radio" name="transfer" value="no"> No grazie, saremo automuniti</label>
+            </div>
+          </fieldset>
+
+          <div class="sub" data-show="provenienza=fuori" hidden>
+            <p class="hint" style="margin:0"><b>Per chi viene da altre Regioni:</b> per organizzare al meglio il servizio, vi chiediamo di indicarci se sarete automuniti, se desiderate usufruire del transfer dall'aeroporto e se preferite che pensiamo noi al pernottamento.</p>
+            <fieldset>
+              <legend>Sarete automuniti durante il soggiorno?</legend>
+              <div class="options">
+                <label class="opt"><input type="radio" name="auto" value="si" required> Sì, con auto propria o a noleggio</label>
+                <label class="opt"><input type="radio" name="auto" value="no"> No</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Desiderate usufruire del transfer dall'aeroporto di Brindisi?</legend>
+              <p class="hint">Dall'aeroporto di Brindisi a Villa Zaira. Vi daremo tutti i dettagli più avanti.</p>
+              <div class="options">
+                <label class="opt"><input type="radio" name="transfer" value="si" required> Sì, grazie</label>
+                <label class="opt"><input type="radio" name="transfer" value="no"> No grazie</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Desideri che provvediamo a selezionare la struttura in cui pernotterai?</legend>
+              <p class="hint">Per chi arriva da fuori, saremo felici di offrirvi il pernottamento la notte di sabato 23 ottobre.</p>
+              <div class="options">
+                <label class="opt"><input type="radio" name="pernottamento" value="si" required> Sì, grazie di cuore</label>
+                <label class="opt"><input type="radio" name="pernottamento" value="no"> No grazie, ci organizziamo in autonomia</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- ===== A tavola ===== -->
+        <div class="form-card">
+          <h3>A tavola</h3>
+          <fieldset>
+            <legend>Ci sono allergie o intolleranze alimentari?</legend>
+            <p class="hint">Per te o per chi ti accompagna, bambini compresi.</p>
+            <div class="options">
+              <label class="opt"><input type="radio" name="allergie" value="no" required> No</label>
+              <label class="opt"><input type="radio" name="allergie" value="si"> Sì</label>
+            </div>
+          </fieldset>
+          <fieldset data-show="allergie=si" hidden>
+            <label class="label" for="allergie_dettagli">Raccontaci chi e cosa</label>
+            <p class="hint">Es. "Marco: celiachia · Sara: allergia alle noci"</p>
+            <textarea id="allergie_dettagli" name="allergie_dettagli" required></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>Desiderate il menù vegetariano?</legend>
+            <div class="options">
+              <label class="opt"><input type="radio" name="vegetariano" value="no" required> No</label>
+              <label class="opt"><input type="radio" name="vegetariano" value="si"> Sì</label>
+            </div>
+          </fieldset>
+          <fieldset data-show="vegetariano=si" hidden>
+            <label class="label" for="num_vegetariani">Per quante persone?</label>
+            <select id="num_vegetariani" name="num_vegetariani" required>
               <option value="">Seleziona</option>
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
             </select>
           </fieldset>
-          <fieldset id="children" hidden>
-            <legend>Età dei bambini</legend>
-            <p class="hint">L'età che avranno il giorno del matrimonio.</p>
-            <div id="children-rows" class="options"></div>
-          </fieldset>
-          <fieldset data-show="babysitter-eligible" hidden>
-            <legend>Desiderate il servizio di babysitting?</legend>
-            <p class="hint">Durante il ricevimento sarà disponibile un servizio di babysitting per i bambini dai 3 anni in su.</p>
-            <div class="options">
-              <label class="opt"><input type="radio" name="babysitter" value="si" required> Sì, grazie</label>
-              <label class="opt"><input type="radio" name="babysitter" value="no"> No, grazie</label>
-            </div>
+        </div>
+
+        <!-- ===== Corner ===== -->
+        <div class="form-card">
+          <h3>Il vostro corner</h3>
+          <fieldset>
+            <legend>Quale corner di specialità vorreste?</legend>
+            <p class="hint">Trovate le proposte nella sezione <a href="#corner">Corner</a>.</p>
+            <div class="options" id="corner-options"></div>
           </fieldset>
         </div>
 
-        <fieldset>
-          <legend>Ci sono allergie o intolleranze alimentari?</legend>
-          <p class="hint">Per te o per chi ti accompagna, bambini compresi.</p>
-          <div class="options">
-            <label class="opt"><input type="radio" name="allergie" value="no" required> No</label>
-            <label class="opt"><input type="radio" name="allergie" value="si"> Sì</label>
-          </div>
-        </fieldset>
-        <fieldset data-show="allergie=si" hidden>
-          <label class="label" for="allergie_dettagli">Raccontaci chi e cosa</label>
-          <p class="hint">Es. "Marco: celiachia · Sara: allergia alle noci"</p>
-          <textarea id="allergie_dettagli" name="allergie_dettagli" required></textarea>
-        </fieldset>
-
-        <fieldset>
-          <legend>Desiderate il menù vegetariano?</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="vegetariano" value="no" required> No</label>
-            <label class="opt"><input type="radio" name="vegetariano" value="si"> Sì</label>
-          </div>
-        </fieldset>
-        <fieldset data-show="vegetariano=si" hidden>
-          <label class="label" for="num_vegetariani">Per quante persone?</label>
-          <select id="num_vegetariani" name="num_vegetariani" required>
-            <option value="">Seleziona</option>
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
-          </select>
-        </fieldset>
-
-        <!-- ===== Dalla Puglia ===== -->
-        <fieldset data-show="provenienza=puglia" hidden>
-          <legend>Ti farebbe comodo la navetta da Oria?</legend>
-          <p class="hint">Abbiamo pensato a un servizio navetta da Oria a Villa Zaira, andata e ritorno, così potrete godervi la festa senza pensieri.</p>
-          <div class="options">
-            <label class="opt"><input type="radio" name="transfer" value="si" required> Sì, volentieri</label>
-            <label class="opt"><input type="radio" name="transfer" value="no"> No grazie, arriverò in autonomia</label>
-          </div>
-        </fieldset>
-
-        <!-- ===== Da fuori regione ===== -->
-        <div class="group" data-show="provenienza=fuori" hidden>
+        <!-- ===== Note ===== -->
+        <div class="form-card">
+          <h3>Note</h3>
           <fieldset>
-            <legend>Desideri pernottare la notte del matrimonio?</legend>
-            <p class="hint">Sappiamo che il viaggio è lungo: per chi arriva da fuori, saremo felici di offrirvi il pernottamento la notte di sabato 23 ottobre.</p>
-            <div class="options">
-              <label class="opt"><input type="radio" name="pernottamento" value="si" required> Sì, grazie di cuore</label>
-              <label class="opt"><input type="radio" name="pernottamento" value="no"> Grazie, ci organizziamo in autonomia</label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Avrai un'auto a disposizione durante il soggiorno?</legend>
-            <p class="hint">Ci aiuta a capire se organizzare anche gli spostamenti di rientro.</p>
-            <div class="options">
-              <label class="opt"><input type="radio" name="auto" value="si" required> Sì, mia o a noleggio</label>
-              <label class="opt"><input type="radio" name="auto" value="no"> No</label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Ti farebbe comodo la navetta dall'aeroporto di Brindisi?</legend>
-            <p class="hint">Un servizio navetta dall'aeroporto di Brindisi a Villa Zaira. Ti daremo tutti i dettagli più avanti.</p>
-            <div class="options">
-              <label class="opt"><input type="radio" name="transfer" value="si" required> Sì, volentieri</label>
-              <label class="opt"><input type="radio" name="transfer" value="no"> No grazie, arriverò in autonomia</label>
-            </div>
+            <label class="label" for="messaggio_si">Qualcosa da aggiungere?</label>
+            <p class="hint">Facoltativo: esigenze particolari, domande, o semplicemente un saluto.</p>
+            <textarea id="messaggio_si" name="messaggio"></textarea>
           </fieldset>
         </div>
-
-        <fieldset>
-          <label class="label" for="messaggio_si">Note</label>
-          <p class="hint">Facoltativo: esigenze particolari, domande, o semplicemente un saluto.</p>
-          <textarea id="messaggio_si" name="messaggio"></textarea>
-        </fieldset>
       </div>
 
       <!-- anti-spam: i bot compilano anche i campi nascosti -->
       <div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <p class="error" id="form-error" hidden></p>
-      <button type="submit" class="submit" id="submit-btn">Invia la risposta</button>
+      <button type="submit" class="btn solid submit" id="submit-btn">Invia la risposta</button>
     </form>
 
-    <div class="thanks" id="thanks" hidden>
-      <h3>Grazie!</h3>
+    <div class="form-card thanks" id="thanks" hidden>
+      <p class="names">Grazie!</p>
       <p id="thanks-text"></p>
     </div>
   </div>
 </section>
 
-<svg class="divider" viewBox="0 0 120 26" aria-hidden="true"><use href="#sprig"/></svg>
-
-<!-- ============ REGALO ============ -->
-<section class="block" id="regalo">
-  <h2>Un pensiero per noi</h2>
-  <p class="lead">La vostra presenza è il regalo più bello. Per chi desiderasse comunque farci un dono, ecco le nostre coordinate.</p>
-  <div class="card" style="text-align:center">
-    <div id="iban-holder"></div>
-    <div class="iban" id="iban"></div>
-    <button class="copy" type="button" id="copy-iban">Copia IBAN</button>
+<!-- ============ INFO UTILI ============ -->
+<section id="info">
+  <div class="wrap">
+    <p class="eyebrow">Qualche informazione utile</p>
+    <h2>Prima di partire</h2>
+    <details>
+      <summary>Come raggiungo la location?</summary>
+      <p>Villa Zaira si trova in Via Carducci 90 a Maglie (LE): trovate il link per le indicazioni nella sezione <a href="#dove">Dove</a>.
+        Per chi parte dalla Puglia è previsto un transfer con partenza da Oria e ritorno a Oria; per chi arriva in aereo, un transfer dall'aeroporto di Brindisi alla villa.
+        Indicateci nel modulo di conferma se vi serve.</p>
+    </details>
+    <details>
+      <summary>Ci sono indicazioni per pernottare?</summary>
+      <p>Per chi arriva da fuori Puglia, saremo felici di offrirvi il pernottamento la notte di sabato 23 ottobre: indicatelo nel modulo di conferma così da poter selezionare il numero adeguato di alloggi.
+        Vi contatteremo più avanti con tutti i dettagli.</p>
+    </details>
+    <details>
+      <summary>E per i bambini?</summary>
+      <p>I più piccoli sono i benvenuti! Durante il ricevimento sarà disponibile un servizio di babysitting per i bambini dai 3 anni in su.
+        Indicateci nel modulo quanti bambini saranno con voi e la loro età.</p>
+    </details>
   </div>
 </section>
 
 <footer>
-  <div class="names">A &amp; M</div>
-  <p>Non vediamo l'ora di festeggiare con voi.</p>
+  <p class="names">Ale &amp; Matti</p>
+  <p class="leo">(e Leo!)</p>
+  <p class="small">23 ottobre 2027 · ore 16.45 · Villa Zaira, Maglie (LE)</p>
 </footer>
 
 <script>
@@ -428,41 +527,83 @@ const CONFIG = {
   // Es. "31 luglio 2027". Se vuoto, la frase con la scadenza non viene mostrata.
   RSVP_DEADLINE: "",
   IBAN: "IT78L03268223000EMH01491843",
-  IBAN_HOLDER: "Mattia Baldari",   // intestatario del conto
-  // Informazioni utili da mostrare nella sezione "Note" (una stringa per punto). Se vuota, la sezione non compare.
-  // Es. ["Dress code: elegante", "Per qualsiasi dubbio scriveteci su WhatsApp"]
-  NOTES: [],
-  WEDDING_DATE: "2027-10-23T16:45:00+02:00",
+  IBAN_HOLDER: "Mattia Baldari",
+  IBAN_CAUSALE: "Matrimonio Alessia e Mattia - Viaggio in Giappone",
+  ADDRESS: "Villa Zaira, Via Carducci 90, 73024 Maglie LE",
+  WEDDING_START: "2027-10-23T16:45:00+02:00",
+  WEDDING_END: "2027-10-24T00:30:00+02:00",
+  // Proposte del corner: modificale qui, sito e modulo si aggiornano da soli.
+  CORNERS: [
+    { name: "Angolo Casaro", desc: "Lavorazione dal vivo di mozzarelle, burratine calde e nodini freschi." },
+    { name: "Friggitoria Salentina", desc: "Pittule fumanti, panzerottini di patate e calzoncelli fritti al momento." },
+    { name: "Angolo Crudi & Mare", desc: "Ostriche, tartare e finger food di mare con bollicine." },
+    { name: "Pasticciotto & Dolci", desc: "Pasticciotti leccesi caldi sfornati a vista con caffè in ghiaccio e latte di mandorla." },
+  ],
 };
 /* ===================================================== */
 
 const form = document.getElementById("rsvp-form");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-// --- Countdown, scadenza e IBAN ---
-(function initStatic() {
-  const days = Math.ceil((new Date(CONFIG.WEDDING_DATE) - new Date()) / 86400000);
-  if (days > 1) document.getElementById("countdown").textContent = `Mancano ${days} giorni`;
-  if (CONFIG.RSVP_DEADLINE) {
-    document.getElementById("deadline-text").textContent =
-      `Ti chiediamo gentilmente di rispondere entro il ${CONFIG.RSVP_DEADLINE}: ci aiuterai molto a organizzare al meglio ogni dettaglio.`;
-  }
-  if (CONFIG.NOTES.length) {
-    const ul = document.getElementById("notes-list");
-    CONFIG.NOTES.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
-    document.getElementById("note").hidden = false;
-  }
-  document.getElementById("iban-holder").textContent = `Intestato a ${CONFIG.IBAN_HOLDER}`;
-  document.getElementById("iban").textContent = CONFIG.IBAN.replace(/(.{4})/g, "$1 ").trim();
-  document.getElementById("copy-iban").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(CONFIG.IBAN); e.target.textContent = "Copiato ✓"; }
-    catch { e.target.textContent = "Seleziona e copia"; }
-    setTimeout(() => (e.target.textContent = "Copia IBAN"), 2000);
-  });
-})();
+// --- Countdown ---
+function tick() {
+  const ms = new Date(CONFIG.WEDDING_START) - new Date();
+  if (ms <= 0) { $("countdown").hidden = true; return; }
+  const min = Math.floor(ms / 60000);
+  $("cd-d").textContent = Math.floor(min / 1440);
+  $("cd-h").textContent = Math.floor((min % 1440) / 60);
+  $("cd-m").textContent = min % 60;
+}
+tick(); setInterval(tick, 30000);
 
-// --- Righe dei figli (nome + età) ---
-const numFigli = document.getElementById("num_figli");
-const rowsBox = document.getElementById("children-rows");
+// --- Indicazioni e calendario ---
+$("maps-link").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.ADDRESS);
+const utc = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const EVENT = { title: "Matrimonio Alessia & Mattia", start: utc(CONFIG.WEDDING_START), end: utc(CONFIG.WEDDING_END) };
+$("gcal-link").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  + "&text=" + encodeURIComponent(EVENT.title) + "&dates=" + EVENT.start + "/" + EVENT.end
+  + "&location=" + encodeURIComponent(CONFIG.ADDRESS);
+$("add-cal").addEventListener("click", () => {
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Alessia e Mattia//RSVP//IT", "BEGIN:VEVENT",
+    "UID:matrimonio-alessia-mattia-20271023", "DTSTAMP:" + utc(new Date().toISOString()),
+    "DTSTART:" + EVENT.start, "DTEND:" + EVENT.end, "SUMMARY:" + EVENT.title,
+    "LOCATION:" + CONFIG.ADDRESS.replace(/,/g, "\\,"), "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = "matrimonio-alessia-mattia.ics";
+  a.click();
+});
+
+// --- IBAN ---
+$("iban").textContent = CONFIG.IBAN.replace(/(.{4})/g, "$1 ").trim();
+$("iban-holder").textContent = CONFIG.IBAN_HOLDER;
+$("iban-causale").textContent = CONFIG.IBAN_CAUSALE;
+$("copy-iban").addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText(CONFIG.IBAN); e.target.textContent = "Copiato ✓"; }
+  catch { e.target.textContent = "Seleziona e copia"; }
+  setTimeout(() => (e.target.textContent = "Copia IBAN"), 2000);
+});
+
+// --- Corner: schede e opzioni del modulo ---
+$("corner-cards").innerHTML = CONFIG.CORNERS.map((c, i) =>
+  `<div class="card"><h3>${i + 1}. ${esc(c.name)}</h3><p>${esc(c.desc)}</p></div>`).join("");
+$("corner-options").innerHTML = CONFIG.CORNERS.map((c, i) =>
+  `<label class="opt"><input type="radio" name="corner" value="${esc(c.name)}" ${i === 0 ? "required" : ""}>
+     <span>${esc(c.name)}<small>${esc(c.desc)}</small></span></label>`).join("");
+
+// --- Scadenza e modalità prova ---
+if (CONFIG.RSVP_DEADLINE) {
+  $("deadline-text").textContent = `Vi chiediamo gentilmente di rispondere entro il ${CONFIG.RSVP_DEADLINE}.`;
+  $("deadline-text").hidden = false;
+}
+$("demo-banner").hidden = !!CONFIG.SCRIPT_URL;
+
+// --- Età dei figli ---
+const numFigli = $("num_figli");
+const rowsBox = $("children-rows");
 numFigli.addEventListener("change", () => {
   const n = parseInt(numFigli.value || "0", 10);
   const old = [...rowsBox.querySelectorAll("[name^=figlio_eta]")].map(i => i.value);
@@ -475,7 +616,7 @@ numFigli.addEventListener("change", () => {
       </div>`);
     rowsBox.querySelector(`#fe${i}`).value = old[i - 1] || "";
   }
-  document.getElementById("children").hidden = n === 0;
+  $("children").hidden = n === 0;
   refresh();
 });
 
@@ -508,9 +649,21 @@ form.addEventListener("input", e => { if (e.target.name && e.target.name.startsW
 refresh();
 
 // --- Validazione ---
+function totalPeople() {
+  const comp = value("composizione");
+  const adults = 1 + (comp === "partner" || comp === "partner_figli" ? 1 : 0);
+  const kids = comp.includes("figli") ? parseInt(numFigli.value || "0", 10) : 0;
+  return adults + kids;
+}
+function fail(msg, el) {
+  const err = $("form-error");
+  err.textContent = msg;
+  err.hidden = false;
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  return false;
+}
 function validate() {
-  const err = document.getElementById("form-error");
-  err.hidden = true;
+  $("form-error").hidden = true;
   for (const el of form.querySelectorAll("input, select, textarea")) {
     if (el.disabled || !el.required) continue;
     const ok = el.type === "radio"
@@ -519,37 +672,22 @@ function validate() {
     if (!ok) {
       const box = el.closest("fieldset");
       const label = box.querySelector("legend, .label")?.textContent || "un campo";
-      err.textContent = `Manca ancora una risposta: «${label.trim()}»`;
-      err.hidden = false;
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      return false;
+      return fail(`Manca ancora una risposta: «${label.trim()}»`, box);
     }
   }
   const veg = parseInt(form.querySelector("#num_vegetariani:not(:disabled)")?.value || "0", 10);
-  if (veg > totalPeople()) {
-    err.textContent = "Il numero di menù vegetariani supera il numero di persone indicate.";
-    err.hidden = false;
-    return false;
-  }
+  if (veg > totalPeople()) return fail("Il numero di menù vegetariani supera il numero di persone indicate.");
   return true;
 }
 
-function totalPeople() {
-  const comp = value("composizione");
-  const adults = 1 + (comp === "partner" || comp === "partner_figli" ? 1 : 0);
-  const kids = comp.includes("figli") ? parseInt(form.querySelector("#num_figli").value || "0", 10) : 0;
-  return adults + kids;
-}
-
-// --- Costruzione della riga per il Google Sheet ---
+// --- Riga per il Google Sheet ---
 function buildPayload() {
   const fd = new FormData(form);   // contiene solo i campi abilitati (visibili)
   const comp = fd.get("composizione") || "";
   const hasPartner = comp === "partner" || comp === "partner_figli";
   const nKids = comp.includes("figli") ? parseInt(fd.get("num_figli") || "0", 10) : 0;
-  const kids = [];
-  for (let i = 1; i <= nKids; i++) kids.push(fd.get("figlio_eta_" + i));
-  const eligible = childAges().filter(a => a >= 3).length;
+  const ages = [];
+  for (let i = 1; i <= nKids; i++) ages.push(fd.get("figlio_eta_" + i));
   const partecipa = fd.get("partecipa");
   const adults = partecipa === "si" ? 1 + (hasPartner ? 1 : 0) : 0;
   const babysitter = fd.get("babysitter") || "";
@@ -562,9 +700,9 @@ function buildPayload() {
     adulti: adults,
     bambini: nKids,
     totale_persone: adults + nKids,
-    eta_bambini: kids.join(", "),
+    eta_bambini: ages.join(", "),
     babysitter,
-    bambini_babysitter: babysitter === "si" ? eligible : 0,
+    bambini_babysitter: babysitter === "si" ? childAges().filter(a => a >= 3).length : 0,
     allergie: fd.get("allergie") || "",
     allergie_dettagli: fd.get("allergie_dettagli") || "",
     vegetariano: fd.get("vegetariano") || "",
@@ -573,6 +711,7 @@ function buildPayload() {
     posti_transfer: fd.get("transfer") === "si" ? adults + nKids : 0,
     pernottamento: fd.get("pernottamento") || "",
     auto: fd.get("auto") || "",
+    corner: fd.get("corner") || "",
     note: fd.get("messaggio") || "",
     website: fd.get("website") || "",
   };
@@ -582,7 +721,7 @@ function buildPayload() {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!validate()) return;
-  const btn = document.getElementById("submit-btn");
+  const btn = $("submit-btn");
   btn.disabled = true;
   btn.textContent = "Invio in corso…";
   const payload = buildPayload();
@@ -594,15 +733,13 @@ form.addEventListener("submit", async (e) => {
       console.warn("SCRIPT_URL non configurato: modalità prova. Dati:", payload);
     }
     form.hidden = true;
-    document.getElementById("thanks-text").textContent = payload.partecipa === "si"
+    $("thanks-text").textContent = payload.partecipa === "si"
       ? "Abbiamo ricevuto la tua risposta. Non vediamo l'ora di festeggiare insieme!"
       : "Ci mancherai! Grazie per avercelo fatto sapere.";
-    document.getElementById("thanks").hidden = false;
-    document.getElementById("rsvp").scrollIntoView({ behavior: "smooth" });
+    $("thanks").hidden = false;
+    $("conferma").scrollIntoView({ behavior: "smooth" });
   } catch (err) {
-    const box = document.getElementById("form-error");
-    box.textContent = "Qualcosa è andato storto. Riprova tra poco o scrivici direttamente.";
-    box.hidden = false;
+    fail("Qualcosa è andato storto. Riprova tra poco o scrivici direttamente.");
     btn.disabled = false;
     btn.textContent = "Invia la risposta";
   }

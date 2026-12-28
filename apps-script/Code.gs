@@ -5,7 +5,8 @@
  *
  * Setup (una sola volta, dettagli nel README):
  *   1. Dal Google Sheet: Estensioni → Apps Script, incolla questo file.
- *   2. Esegui `setup` dall'editor (crea i fogli "Risposte" e "Riepilogo").
+ *   2. Esegui `setup` dall'editor (crea/aggiorna i fogli "Risposte" e "Riepilogo").
+ *      Se modifichi questo file: rilancia `setup` e crea una nuova versione del deployment.
  *   3. Esegui il deploy → Nuovo deployment → App web
  *        - Esegui come: Me
  *        - Chi ha accesso: Chiunque
@@ -33,9 +34,10 @@ const COLUMNS = [
   ["allergie_dettagli", "Dettagli allergie"],
   ["vegetariano", "Vegetariano"],
   ["menu_vegetariani", "Menù vegetariani"],
+  ["corner", "Corner preferito"],
   ["transfer", "Navetta"],
   ["posti_transfer", "Posti navetta"],
-  ["pernottamento", "Pernottamento 23/10"],
+  ["pernottamento", "Struttura 23/10 scelta da noi"],
   ["auto", "Auto a disposizione"],
   ["note", "Note"],
 ];
@@ -75,12 +77,11 @@ function ok_() {
 function getResponsesSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_RESPONSES);
-  if (!sh) {
-    sh = ss.insertSheet(SHEET_RESPONSES);
-    sh.appendRow(COLUMNS.map(([, header]) => header));
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold");
-  }
+  if (!sh) sh = ss.insertSheet(SHEET_RESPONSES);
+  // Riscrive sempre la riga di intestazione: così un foglio creato con una versione precedente si aggiorna.
+  const header = sh.getRange(1, 1, 1, COLUMNS.length);
+  header.setValues([COLUMNS.map(([, h]) => h)]).setFontWeight("bold");
+  sh.setFrozenRows(1);
   return sh;
 }
 
@@ -101,7 +102,9 @@ function setup() {
     adulti: col("adulti"), bambini: col("bambini"), tot: col("totale_persone"),
     baby: col("bambini_babysitter"), allergie: col("allergie"),
     posti: col("posti_transfer"), pern: col("pernottamento"), auto: col("auto"), veg: col("menu_vegetariani"),
+    corner: col("corner"),
   };
+  const cornerLetter = R.corner.split("!")[1][0];
 
   // Nota: setFormula usa sempre la sintassi inglese (virgole), indipendentemente dalla lingua del foglio.
   const rows = [
@@ -115,7 +118,7 @@ function setup() {
     ["Persone da fuori regione", `=SUMIF(${R.prov},"fuori",${R.tot})`],
     ["Posti navetta da Oria", `=SUMIF(${R.prov},"puglia",${R.posti})`],
     ["Posti navetta da aeroporto Brindisi", `=SUMIF(${R.prov},"fuori",${R.posti})`],
-    ["Persone pernottamento 23/10", `=SUMIF(${R.pern},"si",${R.tot})`],
+    ["Persone in struttura 23/10 (scelta da noi)", `=SUMIF(${R.pern},"si",${R.tot})`],
     ["Persone da fuori senza auto", `=SUMIFS(${R.tot},${R.prov},"fuori",${R.auto},"no")`],
     ["  di cui pernottano il 23/10", `=SUMIFS(${R.tot},${R.pern},"si",${R.auto},"no")`],
     ["Bambini per babysitter", `=SUM(${R.baby})`],
@@ -129,4 +132,12 @@ function setup() {
   });
   sh.getRange(1, 1, 1, 2).setFontWeight("bold");
   sh.autoResizeColumn(1);
+
+  // Voti corner (un voto per risposta), ordinati dal più votato.
+  sh.getRange(1, 4).setFormula(
+    `=QUERY(${R.corner},"select ${cornerLetter}, count(${cornerLetter}) where ${cornerLetter} <> '' ` +
+    `group by ${cornerLetter} order by count(${cornerLetter}) desc label ${cornerLetter} 'Corner', count(${cornerLetter}) 'Voti'",0)`
+  );
+  sh.getRange(1, 4, 1, 2).setFontWeight("bold");
+  sh.autoResizeColumn(4);
 }
